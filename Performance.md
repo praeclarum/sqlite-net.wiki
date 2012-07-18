@@ -2,6 +2,8 @@
 
 ## Serializing 5000 objects on iOS 5 with an iPhone 4S
 
+The test was performed using the following code: https://gist.github.com/3137502
+
 ### Serialization
 <table>
 <tr><th>Serializer</th><th>Time (s)</th></tr>
