@@ -5,5 +5,6 @@ Welcome to sqlite-net, the simple and fast ORM and sqlite driver.
 * [Using the Async API](wiki/AsyncApi)
 * [Using sqlite-net with Metro-style](wiki/MetroStyle)
 * [Features](wiki/Features)
+  - [Transactions](wiki/Transactions)
   - [Automatic Migrations](wiki/AutomaticMigrations)
 
