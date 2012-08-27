@@ -6,7 +6,7 @@ Documentation of the various features provided by the library
 
 The ORM is able to take a .NET class definition and convert it to a SQL table definition. (Most ORMs go in the other direction.) It does this by examining all public properties of your classes and is assisted by attributes that you can use to specify column details.
 
-The following attributes are used:
+The following **attributes** are used:
 
   * `PrimaryKey` This property is _the_ primary key of the table. Only single-column primary keys are supported.
 
@@ -18,7 +18,7 @@ The following attributes are used:
 
   * `Ignore` This property will not be in the table.
 
-The following data types are supported in properties:
+The following **data types** are supported in properties:
 
   * `Integers` are stored using the `integer` or `bigint` SQLite types.
 
