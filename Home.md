@@ -7,4 +7,4 @@ Welcome to sqlite-net, the simple and fast ORM and sqlite driver.
 * [Features](wiki/Features)
   - [Transactions](wiki/Transactions)
   - [Automatic Migrations](wiki/AutomaticMigrations)
-
+* [Performance](wiki/Performance)
