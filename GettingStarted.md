@@ -44,7 +44,7 @@ You can query the database using the `Query` method of `SQLiteConnection`:
     	return db.Query<Valuation> ("select * from Valuation where StockId = ?", stock.Id);
     }
 
-The generic parameter to the `Query` method specifies the type of object to create for each row. It can be one of your table classes, or anyother class whose public properties match the column returned by the query. For instance, we could rewrite the above query as:
+The generic parameter to the `Query` method specifies the type of object to create for each row. It can be one of your table classes, or any other class whose public properties match the column returned by the query. For instance, we could rewrite the above query as:
 
     public class Val {
     	public decimal Money { get; set; }
