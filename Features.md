@@ -31,3 +31,7 @@ The following **data types** are supported in properties:
   * `Strings` are stored using `varchars` with a maximum size specified by the *`MaxLength`* attribute. If the attribute isn't specified, the max length defaults to 140.
 
   * `DateTimes` are stored as `datetime` columns and are subject to the precision offered by SQLite.
+
+  * Byte arrays `byte[]` are stored as `blob` columns.
+
+  * `Guid` structures are stored as `varchar(36)` columns.
