@@ -3,12 +3,14 @@ You can use the "asynchronous API" where calls do not block. You may care to use
 The asynchronous library uses the Task Parallel Library (TPL). As such, normal use of Task objects, and the async and await keywords will work for you.
 
 Once you have defined your entity, you can automatically generate tables by calling CreateTableAsync:
-
+```
 var conn = new SQLiteAsyncConnection("foofoo");
 conn.CreateTableAsync<Stock>().ContinueWith((results) =>
 {
     Debug.WriteLine("Table created!");
 });
+```
+
 You can insert rows in the database using Insert. If the table contains an auto-incremented primary key, then the value for that key will be available to you after the insert:
 
     Stock stock = new Stock()
