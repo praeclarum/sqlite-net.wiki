@@ -42,3 +42,8 @@ Most of the time `RunInTransaction` and `RunInTransactionAsync` methods should b
  - `Rollback` completely rolls back the current transaction.
  - `RollbackTo` can rollback to an existing save point, returned by `SaveTransactionPoint`.
  
+## Handling Errors
+
+If your transaction code throws an exception, it will be bubbled up to the caller of `RunInTransaction` after the transaction is rolled back.
+
+
