@@ -33,10 +33,10 @@ You can insert rows in the database using `Insert`. If the table contains an aut
 		
 ```csharp
 public static void AddStock(SQLiteConnection db, string symbol) {		
-    var s = db.Insert(new Stock() {		
+    var Id = db.Insert(new Stock() {		
         Symbol = symbol		
     });		
-    Console.WriteLine("{0} == {1}", s.Symbol, s.Id);		
+    Console.WriteLine("{0}", Id);		
 }
 ```
 		
