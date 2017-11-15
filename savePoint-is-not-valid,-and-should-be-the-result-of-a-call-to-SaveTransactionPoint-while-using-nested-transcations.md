@@ -16,21 +16,25 @@ I am using following code:
                 database.Commit();        
             }
 
-//Onupgrade method
-    public void onUpgrade(){
-     //inserting list of person
-     database.RunInTransaction(() =>
+
+      public void onUpgrade(){
+         //inserting list of person
+         database.RunInTransaction(() =>
                 {
-                    //insert(TableNamePerson,Person)
+                    //insert(TableNamePerson,PersonData)
                   });
          database.Commit();
 
-        //insering list of phone numbers
+        
              database.RunInTransaction(() =>
                 {
-                  //insert(TableNameContacts,ContactD)
+                  //insert(TableNameContacts,ContactData)
                });
                database.Commit();        
             }
 
 }
+
+While using nested transactions, I am getting following exception:
+
+savePoint is not valid, and should be the result of a call to SaveTransactionPoint while using nested transcations
