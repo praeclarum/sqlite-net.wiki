@@ -37,4 +37,4 @@ I am using following code:
 
 While using nested transactions, I am getting following exception:
 
-savePoint is not valid, and should be the result of a call to SaveTransactionPoint while using nested transcations
+savePoint is not valid, and should be the result of a call to SaveTransactionPoint
