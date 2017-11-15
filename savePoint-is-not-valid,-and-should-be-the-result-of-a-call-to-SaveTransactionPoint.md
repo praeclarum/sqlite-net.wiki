@@ -2,16 +2,10 @@ I am using following code:
 
      database.RunInTransaction(() =>
           {
-                    int dbVersion = (int)cmd.ExecuteScalar<int>();
                     if (dbVersion < DatabaseConstants.DATABASE_VERSION)
                     {
-                        /**
-                         * Set the db version
-                         */
-                        string queryStr = string.Format("PRAGMA user_version={0}", DatabaseConstants.DATABASE_VERSION);
-                        var updCmd = db.CreateCommand(queryStr);
-                        updCmd.ExecuteNonQuery();
                         OnUpgrade();
+                     }
             });
                 database.Commit();        
             }
