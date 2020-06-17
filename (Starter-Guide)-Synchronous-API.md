@@ -1,6 +1,6 @@
 # Introduction
 
-The library supports both synchronous and asynchronous requests to your SQLite tables. This guide will demonstrate how to make synchronous calls to your database. First of all, all connections made using the synchronous API must be made using the `SQLiteConnection` class.
+The library supports both synchronous and asynchronous requests to your SQLite tables. This guide will demonstrate how to make synchronous calls to your database. First of all, all connections made using the synchronous API must be made using the `SQLiteConnection` class. The example below shows how to initialise this class
 
 ```c#
 public SQLiteConnection Connection() 
@@ -17,7 +17,7 @@ Now your object has been initialised and a connection opened, you can now start 
 
 ## Select Query
 
-The library supports multiple ways of performing a select query to your database. You can perform queries using SQL or LINQ. There is no real benefit of using one over the other, however, it is cleaner to use Linq over SQL. Below is an example of a Select query using the SQL method. Included is the class table mapping used for this section
+The library supports multiple ways of performing a select query in your database and you can perform queries using SQL or LINQ. There is no real benefit of using one over the other, however, it is cleaner to use Linq over SQL as it makes your overall code base more consistent. Below is an example of a Select query using the SQL method. Included is the class table mapping used for this section
 
 ```c#
 [Table("records")]
