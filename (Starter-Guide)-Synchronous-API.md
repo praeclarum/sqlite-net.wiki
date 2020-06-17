@@ -80,9 +80,9 @@ var results = conn.Table<Record>().Where(t => t.Age > 40).OrderByDescending(t =>
 
 
 
-## Insert Query
+## Insert Statement
 
-Insert queries are even simpler than select queries. Again, this library supports both SQL and LINQ  methods to execute your query. An example of both methods can be seen below.
+Insert statements are even simpler than select queries. Again, this library supports both SQL and LINQ  methods to execute your statement. An example of both methods can be seen below.
 
 ```c#
 public void InsertRecord() 
@@ -114,4 +114,4 @@ public void InsertRecord()
 }
 ```
 
-Now that you can do Insert statements you can perform Update and Delete too (conn.Update(record), conn.Delete(record)). keep in mind that in order to perform these operations your mapped table class **MUST ** include a mapped primary key, else the action will not work.
+Now that you can do insert statements you can perform Update and Delete too (conn.Update(record), conn.Delete(record)). keep in mind that in order to perform these operations your mapped table class **MUST ** include a mapped primary key, else the action will not work.
