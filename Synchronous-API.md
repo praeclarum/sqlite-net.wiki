@@ -114,12 +114,12 @@ public void InsertRecord()
 }
 ```
 
-Now that you can do insert statements you can perform Update and Delete too (conn.Update(record), conn.Delete(record)). keep in mind that in order to perform these operations your mapped table class **MUST ** include a mapped primary key, else the action will not work.
+Now that you can do insert statements you can perform Update too (conn.Update(record). keep in mind that in order to perform these operations your mapped table class **MUST ** include a mapped primary key, else the action will not work.
 
 
-## Update and Delete Statements
+## Update Statement
 
-This is a quick demonstration of how to perform an update query using LINQ. If you prefer not to use linq, these queries can also be made using traditional SQL and the `Query<T>` method.
+This is a quick demonstration of how to perform an update query using LINQ. If you prefer not to use LINQ, these queries can also be made using traditional SQL and the `Query<T>` method.
 
 ```c#
 public void UpdateRecord() 
@@ -135,16 +135,20 @@ public void UpdateRecord()
 }
 ```
 
+
+## Delete Statement
+
+The `Delete` Statement works similarly to a get request. You choose the table mapping you wish to use and then pass in a query parameter. In common instances, you delete records using the record's `Primary Key`. This property was set in the Record class;
+
 ```c#
-public void DeleteRecord() 
+public void DeleteRecord(string id) 
 {
     var options = new SQLiteConnectionString(DataSource, false);
     var conn= new SQLiteConnection(options);
-        
-    var record = new Record { Id = new Guid(), Name = "Mark", Age = 23, Date = DateTime.Now };
-    
-    var results = conn.Delete(record);
-
+            
+    conn.Delete<Record>(id);
     conn.Close();
 }
 ```
+
+This ensures that the record with the associated PK will be removed.
