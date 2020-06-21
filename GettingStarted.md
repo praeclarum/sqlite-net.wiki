@@ -2,21 +2,34 @@
 		 
 The library contains simple attributes that you can use to control the construction of tables. In a simple stock program, you might use:		
 
-```csharp		 
+```csharp	
+
+[Table('stock')]	 
 public class Stock		
 {		
-    [PrimaryKey, AutoIncrement]		
-    public int Id { get; set; }		
+    [PrimaryKey, AutoIncrement]
+    [Column('id')]		
+    public int Id { get; set; }	
+
+    [Column('symbol')]			
     public string Symbol { get; set; }		
 }		
     		
+[Table('valuation')]
 public class Valuation		
 {		
-    [PrimaryKey, AutoIncrement]		
-    public int Id { get; set; }		
+    [PrimaryKey, AutoIncrement]	
+    [Column('id')]			
+    public int Id { get; set; }	
+	
     [Indexed]		
-    public int StockId { get; set; }		
-    public DateTime Time { get; set; }		
+    [Column('stock_id')]		
+    public int StockId { get; set; }
+
+    [Column('time')]				
+    public DateTime Time { get; set; }	
+
+    [Column('price')]			
     public decimal Price { get; set; }		
 }		
 ```
@@ -51,9 +64,15 @@ public static IEnumerable<Valuation> QueryValuations (SQLiteConnection db, Stock
 		
 The generic parameter to the `Query` method specifies the type of object to create for each row. It can be one of your table classes, or any other class whose public properties match the column returned by the query. For instance, we could rewrite the above query as:		
 
-```csharp		
-public class Val {		
-    public decimal Money { get; set; }		
+```csharp	
+
+[Table('value')]	
+public class Val {
+
+    [Column('money')]		
+    public decimal Money { get; set; }
+
+    [Column('date')]				
     public DateTime Date { get; set; }		
 }
 		
