@@ -4,32 +4,32 @@ The library contains simple attributes that you can use to control the construct
 
 ```csharp	
 
-[Table('stock')]	 
+[Table("stock")]	 
 public class Stock		
 {		
     [PrimaryKey, AutoIncrement]
-    [Column('id')]		
+    [Column("id")]		
     public int Id { get; set; }	
 
-    [Column('symbol')]			
+    [Column("symbol")]			
     public string Symbol { get; set; }		
 }		
     		
-[Table('valuation')]
+[Table("valuation")]
 public class Valuation		
 {		
     [PrimaryKey, AutoIncrement]	
-    [Column('id')]			
+    [Column("id")]			
     public int Id { get; set; }	
 	
     [Indexed]		
-    [Column('stock_id')]		
+    [Column("stock_id")]		
     public int StockId { get; set; }
 
-    [Column('time')]				
+    [Column("time")]				
     public DateTime Time { get; set; }	
 
-    [Column('price')]			
+    [Column("price")]			
     public decimal Price { get; set; }		
 }		
 ```
@@ -66,13 +66,13 @@ The generic parameter to the `Query` method specifies the type of object to crea
 
 ```csharp	
 
-[Table('value')]	
+[Table("value")]	
 public class Val {
 
-    [Column('money')]		
+    [Column("money")]		
     public decimal Money { get; set; }
 
-    [Column('date')]				
+    [Column("date")]				
     public DateTime Date { get; set; }		
 }
 		
