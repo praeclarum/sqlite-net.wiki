@@ -1,6 +1,11 @@
 **sqlite-net** is designed to make working with sqlite very easy in a .NET environment.	
 		 
-The library contains simple attributes that you can use to control the construction of tables. In a simple stock program, you might use:		
+The library contains simple attributes that you can use to control the construction of tables. In this base example, you will learn how to quickly generate tables based on object mappings, as well as insert and select items from your database.
+
+
+When you first start a project, you may already have an SQLite database set up with multiple tables. There is absolutely nothing wrong with that approach, however, this library allows you to make use of ORMS (Object-Relational Mappings) meaning you can generate new tables based on your models.
+
+let's create two new classes called Stock and Valuation. These class will act as our first ORMs (Object-Relational Mapping).		
 
 ```csharp	
 
@@ -33,53 +38,56 @@ public class Valuation
     public decimal Price { get; set; }		
 }		
 ```
-		 
-With these, you can automatically generate tables in your database by calling `CreateTable`:
 
-```csharp		
-var db = new SQLiteConnection("foofoo");		
-db.CreateTable<Stock>();		
-db.CreateTable<Valuation>();		
-```
+Notice the decorators above the class and each field? These decorators help the library map your databases more efficiently. It also means you don't need to create or specify entity relationships in the database itself, all this can be handled from the c# class.
+		 
+Next, we create a DatabaseHandler class. This class will handle the generation of our table, as well as our queries and commands.
+
+```csharp	
+public class DatabaseHandler {
+
+    private SQLiteConnection _db;
+    
+    public Databasehandler() {
+        
+        _db = new SQLiteConnection("path/to/your/database");
+        _db.CreateTable<Stock>();
+        _db.CreateTable<Valuation>();		
+    }
+}
 		
-You can insert rows in the database using `Insert`. If the table contains an auto-incremented primary key, then the value for that key will be available to you after the insert:		
+```
+
+Inside of our constructor, we are creating a new instance of the SQLiteConnection class and pass the path of our SQLite database inside the brackets (use a mixture of strings and filesystem helpers like Xamarin.Essentials). Then we are creating the Stock and Valuation tables. This is where the ORM part comes in. If we run this application, the tables will be automatically mapped to the SQLite database and we will be able to access them using SQL queries. If the tables do not exist in the SQLite database, they will be generated. If they do exist, any existing data in the table will be `Migrated` and the tables will be updated (if new fields have been added).
+
+Now that the Database has been successfully mapped, we can now perform queries on the data. Let's start by inserting a new row into the Stock table.
 		
 ```csharp
-public static void AddStock(SQLiteConnection db, string symbol) {		
-    var Id = db.Insert(new Stock() {		
-        Symbol = symbol		
-    });		
-    Console.WriteLine("{0}", Id);		
+public void AddStock() {	
+    
+    var stock = new Stock{		
+        Symbol = "MSFT"		
+    }
+
+    _db.Insert();		
 }
 ```
 		
-You can query the database using the `Query` method of `SQLiteConnection`:		
+And just like that, we have inserted a new row into the Stock table. The Primary key is automatically generated, so we do not need to specify it, all we needed to do was create a new Stock object and pass it into the Insert method.
+
+If we query the database, we will be able to see the new Stock
 
 ```csharp		
-public static IEnumerable<Valuation> QueryValuations (SQLiteConnection db, Stock stock)		
-{		
-    return db.Query<Valuation> ("select * from Valuation where StockId = ?", stock.Id);		
+public void GetStocks ()		
+{
+    var stocks = _db.Query<Stock>("SELECT * FROM Stocks");
+    
+    foreach(stock in stocks)
+    {
+        Console.WriteLine(stock.Symbol);
+    }	
 }		
 ```
 		
-The generic parameter to the `Query` method specifies the type of object to create for each row. It can be one of your table classes, or any other class whose public properties match the column returned by the query. For instance, we could rewrite the above query as:		
 
-```csharp	
-
-[Table("value")]	
-public class Val {
-
-    [Column("money")]		
-    public decimal Money { get; set; }
-
-    [Column("date")]				
-    public DateTime Date { get; set; }		
-}
-		
-public static IEnumerable<Val> QueryVals (SQLiteConnection db, Stock stock)		
-{		
-    return db.Query<Val> ("select \"Price\" as \"Money\", \"Time\" as \"Date\" from Valuation where StockId = ?", stock.Id);		
-}
-```		
-
-Updates must be performed manually using the `Execute` method of `SQLiteConnection`.
+And that's it! Now that you're all set, learn about the basic commands using the [Synchronous API Docs](https://github.com/praeclarum/sqlite-net/wiki/Synchronous-API)
