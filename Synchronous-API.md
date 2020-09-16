@@ -3,13 +3,16 @@
 The library supports both synchronous and asynchronous requests to your SQLite tables. This guide will demonstrate how to make synchronous calls to your database. First of all, all connections made using the synchronous API must be made using the `SQLiteConnection` class. The example below shows how to initialise this class
 
 ```c#
-public SQLiteConnection Connection() 
+
+SQliteConnection _connection;
+
+public SQLiteConnection InitialiseConnection() 
 {
-    public static string DataSource = "DatabaseName.sqlite3";
+    var DataSource = "DatabaseName.sqlite3";
 
     SQLiteConnectionString options = new SQLiteConnectionString(DataSource, false);
 
-    return new SQLiteConnection(options);
+   _connection = new SQLiteConnection(options);
 }
 ```
 
