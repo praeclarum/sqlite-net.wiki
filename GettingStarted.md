@@ -69,7 +69,7 @@ public void AddStock() {
         Symbol = "MSFT"		
     }
 
-    _db.Insert();		
+    _db.Insert( stock );		
 }
 ```
 		
