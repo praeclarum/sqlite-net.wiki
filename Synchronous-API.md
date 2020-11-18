@@ -122,7 +122,8 @@ Now that you can do insert statements you can perform Update too (conn.Update(re
 
 ## Update Statement
 
-This is a quick demonstration of how to perform an update query using LINQ. If you prefer not to use LINQ, these queries can also be made using traditional SQL and the `Query<T>` method.
+This is a quick demonstration of how to perform an update query using LINQ. 
+The ```conn.Update(record)``` function uses the primary key of ```record``` (in this case, ```record.Id```) to locate the record to update in the database. A consequence of this is that you cannot update the primary key ([you shouldn't be doing this anyway](https://stackoverflow.com/a/19316940/7511598)).
 
 ```c#
 public void UpdateRecord(Guid id) 
@@ -137,7 +138,7 @@ public void UpdateRecord(Guid id)
     conn.Close();
 }
 ```
-
+If you prefer not to use LINQ, these queries can also be made using traditional SQL and the `Query<T>` method.
 
 ## Delete Statement
 
