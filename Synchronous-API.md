@@ -125,12 +125,12 @@ Now that you can do insert statements you can perform Update too (conn.Update(re
 This is a quick demonstration of how to perform an update query using LINQ. If you prefer not to use LINQ, these queries can also be made using traditional SQL and the `Query<T>` method.
 
 ```c#
-public void UpdateRecord() 
+public void UpdateRecord(Guid id) 
 {
     var options = new SQLiteConnectionString(DataSource, false);
     var conn= new SQLiteConnection(options);
         
-    var record = new Record { Id = new Guid(), Name = "Mark", Age = 23, Date = DateTime.Now };
+    var record = new Record { Id = id, Name = "Mark", Age = 23, Date = DateTime.Now };
     
     var results = conn.Update(record);
 
