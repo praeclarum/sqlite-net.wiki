@@ -59,7 +59,7 @@ public class DatabaseHandler {
 
 Inside of our constructor, we are creating a new instance of the `SQLiteConnection` class and pass the path of our SQLite database inside the brackets (use a mixture of strings and filesystem helpers like `Xamarin.Essentials`). Then we are creating the Stock and Valuation tables. This is where the ORM part comes in. If we run this application, the tables will be automatically mapped to the SQLite database and we will be able to access them using SQL queries. If the tables do not exist in the SQLite database, they will be generated. If they do exist, any existing data in the table will be "Migrated" and the tables will be updated (if new fields have been added).
 
-Now that the database has been successfully mapped, we can being performing queries on the data. Let's start by inserting a new row into the `Stock` table.
+Now that the database has been successfully mapped, we can begin performing queries on the data. Let's start by inserting a new row into the `Stock` table.
 		
 ```csharp
 public void AddStock() {	
