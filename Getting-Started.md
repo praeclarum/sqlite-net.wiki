@@ -66,7 +66,7 @@ public void AddStock() {
     
     var stock = new Stock{		
         Symbol = "MSFT"		
-    }
+    };
 
     _db.Insert( stock );		
 }
@@ -81,7 +81,7 @@ public void GetStocks ()
 {
     var stocks = _db.Query<Stock>("SELECT * FROM Stocks");
     
-    foreach(stock in stocks)
+    foreach(var stock in stocks)
     {
         Console.WriteLine(stock.Symbol);
     }	
