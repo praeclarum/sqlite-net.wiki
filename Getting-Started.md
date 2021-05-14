@@ -9,7 +9,7 @@ Let's create two new classes called `Stock` and `Valuation`. These classes will 
 
 ```csharp	
 
-[Table("stock")]	 
+[Table("Stocks")]	 
 public class Stock		
 {		
     [PrimaryKey, AutoIncrement]
@@ -20,7 +20,7 @@ public class Stock
     public string Symbol { get; set; }		
 }		
     		
-[Table("valuation")]
+[Table("Valuation")]
 public class Valuation		
 {		
     [PrimaryKey, AutoIncrement]	
