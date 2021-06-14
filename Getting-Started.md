@@ -48,7 +48,7 @@ public class DatabaseHandler {
 
     private SQLiteConnection _db;
     
-    public Databasehandler() {
+    public DatabaseHandler() {
         
         _db = new SQLiteConnection("path/to/your/database");
         _db.CreateTable<Stock>();
@@ -77,7 +77,7 @@ And just like that, we have inserted a new row into the `Stock` table. The Prima
 If we query the database, we will be able to see the new record.
 
 ```csharp		
-public void GetStocks ()		
+public void GetStocks()		
 {
     var stocks = _db.Query<Stock>("SELECT * FROM Stocks");
     
