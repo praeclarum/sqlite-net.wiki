@@ -4,7 +4,7 @@ The library supports both synchronous and asynchronous requests to your SQLite t
 
 ```c#
 
-SQliteConnection _connection;
+SQLiteConnection _connection;
 
 public SQLiteConnection InitialiseConnection() 
 {
