@@ -87,7 +87,7 @@ public void GetStocks()
     }	
 }		
 ```
-# Limites
+# Limits
 * Not support a foreign key	
 
 And that's it! Now that you're all set, learn about the basic commands using the [Synchronous API Docs](https://github.com/praeclarum/sqlite-net/wiki/Synchronous-API).
