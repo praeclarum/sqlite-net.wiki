@@ -1,7 +1,7 @@
 There is no content here in the Wiki yet, but there is a great getting started article by [Tim Heuer](http://timheuer.com/blog/) here, which explains how to begin creating Windows Store apps with Sqlite and Sqlite-net:
 
-* [HOWTO: SQLite with Windows 8 apps](http://timheuer.com/blog/archive/2012/08/07/updated-how-to-using-sqlite-from-windows-store-apps.aspx)
-* [HOWTO: SQLite with Windows Phone apps](http://blogs.windows.com/windows_phone/b/wpdev/archive/2013/03/12/using-the-sqlite-database-engine-with-windows-phone-8-apps.aspx)
+* [HOWTO: SQLite with Windows 8 apps](https://timheuer.com/blog/updated-how-to-using-sqlite-from-windows-store-apps/)
+* [HOWTO: SQLite with Windows Phone apps](https://web.archive.org/web/20131020134642/http://blogs.windows.com/windows_phone/b/wpdev/archive/2013/03/12/using-the-sqlite-database-engine-with-windows-phone-8-apps.aspx)
 
 ## Using SQLite in Windows Store Apps
 
